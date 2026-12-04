@@ -550,11 +550,11 @@
           "open": 2520,
           "high": 2562.7,
           "low": 2519.9,
-          "close": 2538.5,
-          "volume": 2670875
+          "close": 2544,
+          "volume": 3058049
         }
       ],
-      "fetchedAt": "2026-12-04T06:51:14.407Z"
+      "fetchedAt": "2026-12-04T08:24:15.853Z"
     },
     "RELIANCE.NS__3M": {
       "symbol": "RELIANCE.NS",
@@ -1048,11 +1048,11 @@
           "open": 1335.5,
           "high": 1346.7,
           "low": 1322.6,
-          "close": 1340.6,
-          "volume": 9686200
+          "close": 1337,
+          "volume": 12744262
         }
       ],
-      "fetchedAt": "2026-12-04T06:51:14.287Z"
+      "fetchedAt": "2026-12-04T08:24:15.795Z"
     },
     "HDFCBANK.NS__3M": {
       "symbol": "HDFCBANK.NS",
@@ -1546,11 +1546,11 @@
           "open": 857.2,
           "high": 871.8,
           "low": 846,
-          "close": 864.5,
-          "volume": 21199731
+          "close": 867.95,
+          "volume": 25767074
         }
       ],
-      "fetchedAt": "2026-12-04T06:51:14.696Z"
+      "fetchedAt": "2026-12-04T08:24:15.864Z"
     },
     "ZOMATO.NS__1M": {
       "symbol": "ZOMATO.NS",
