@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Bell, CheckCheck, Loader2 } from "lucide-react";
-import { apiFetch } from "@/lib/client";
+import { apiFetch, withBasePath } from "@/lib/client";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { timeAgo } from "@/lib/utils";
 import type { Notification } from "@/types";
@@ -44,7 +44,7 @@ export function NotificationBell() {
 
     let source: EventSource | null = null;
     try {
-      source = new EventSource("/api/events");
+      source = new EventSource(withBasePath("/api/events"));
       const refresh = () => void load();
       source.addEventListener("notification", refresh);
       source.addEventListener("message", refresh);

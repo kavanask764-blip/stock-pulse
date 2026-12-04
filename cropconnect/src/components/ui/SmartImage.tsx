@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { withBasePath } from "@/lib/client";
 import { cn } from "@/lib/utils";
 
 export function SmartImage({
@@ -22,7 +23,7 @@ export function SmartImage({
     setFailed(false);
   }, [src]);
 
-  const resolved = !src || failed ? fallback : src;
+  const resolved = withBasePath(!src || failed ? fallback : src);
 
   return (
     // eslint-disable-next-line @next/next/no-img-element

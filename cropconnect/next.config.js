@@ -1,5 +1,11 @@
 /** @type {import('next').NextConfig} */
+const basePath = process.env.VERCEL ? "/cropconnect" : "";
+
 const nextConfig = {
+  basePath,
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath
+  },
   reactStrictMode: true,
   images: {
     formats: ["image/avif", "image/webp"],

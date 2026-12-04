@@ -5,8 +5,15 @@ export type ApiEnvelope<T> = {
   details?: unknown;
 };
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+export function withBasePath(path: string): string {
+  if (!path.startsWith("/") || path.startsWith("//")) return path;
+  return `${basePath}${path}`;
+}
+
 export async function apiFetch<T>(url: string, options: RequestInit = {}): Promise<T> {
-  const response = await fetch(url, {
+  const response = await fetch(withBasePath(url), {
     ...options,
     headers: {
       ...(options.body instanceof FormData ? {} : { "Content-Type": "application/json" }),

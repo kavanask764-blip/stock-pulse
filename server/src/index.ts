@@ -37,6 +37,15 @@ app.use(
 );
 app.use(express.json({ limit: '1mb' }));
 
+if (process.env.VERCEL) {
+  app.use((_req, _res, next) => {
+    connectDatabase().then(
+      () => next(),
+      (error: unknown) => next(error)
+    );
+  });
+}
+
 app.use(
   '/api',
   rateLimit({
@@ -118,7 +127,11 @@ async function bootstrap() {
   process.on('SIGTERM', shutdown);
 }
 
-bootstrap().catch((err) => {
-  console.error('[STOCKPULSE] Fatal startup error:', err);
-  process.exit(1);
-});
+export default app;
+
+if (!process.env.VERCEL) {
+  bootstrap().catch((err) => {
+    console.error('[STOCKPULSE] Fatal startup error:', err);
+    process.exit(1);
+  });
+}

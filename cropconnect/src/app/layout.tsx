@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     locale: "en_IN"
   },
   icons: {
-    icon: "/icon.svg"
+    icon: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/icon.svg`
   }
 };
 

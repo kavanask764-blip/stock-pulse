@@ -37,9 +37,13 @@ export function MarketStreamProvider({ children }: { children: React.ReactNode }
 
     function connect() {
       if (!active) return;
+      const configuredWsUrl = import.meta.env.VITE_WS_URL?.trim();
+      if (!configuredWsUrl && !import.meta.env.DEV) return;
+
       const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
       const token = getAuthToken();
-      const wsUrl = `${protocol}//${window.location.host}/ws${token ? `?token=${encodeURIComponent(token)}` : ''}`;
+      const wsUrl = new URL(configuredWsUrl || `${protocol}//${window.location.host}/ws`);
+      if (token) wsUrl.searchParams.set('token', token);
       const ws = new WebSocket(wsUrl);
       wsRef.current = ws;
 

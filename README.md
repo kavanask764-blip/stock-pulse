@@ -145,6 +145,55 @@ npm run start
 
 ---
 
+## Deploying on Vercel
+
+The repository root [vercel.json](./vercel.json) configures one Vercel Project
+with three services:
+
+| App | Root Directory | Vercel framework |
+| --- | --- | --- |
+| STOCKPULSE frontend | `client` | Vite |
+| STOCKPULSE API | `server` | Express |
+| CropConnect | `cropconnect` | Next.js |
+
+The public rewrites route `/api/*` to the STOCKPULSE API, `/cropconnect/*` to
+CropConnect, and all remaining paths to the STOCKPULSE frontend. The exact
+`/cropconnect` path is also routed to CropConnect. Its Next.js base path and
+browser API/image URLs are configured to work under that prefix. The API
+entrypoint is `server/src/index.ts`; it exports the Express app for Vercel
+Functions while retaining the existing HTTP/WebSocket server for local
+development. If `crops.example.com` is added as a domain for this Vercel
+Project, the same routes apply there, so CropConnect remains under
+`/cropconnect` rather than taking over the hostname root. Configure
+`NEXT_PUBLIC_APP_URL` as `https://crops.example.com` in the Vercel environment
+if that custom host should be used in CropConnect metadata.
+
+The STOCKPULSE frontend uses relative `/api/*` URLs, which work through the
+public rewrite in production and the Vite proxy in local development. No
+service binding is needed: the browser calls the public route, and bindings
+are for server-side service-to-service requests.
+
+### STOCKPULSE API environment variables
+
+Configure these environment variables for the Vercel Project:
+
+- `MONGODB_URI` — a production MongoDB connection string (required).
+- `JWT_SECRET` — a strong, unique secret.
+- `CLIENT_ORIGIN` — the exact public origin for this Vercel Project.
+- Optional data-provider variables such as `MARKET_DATA_MODE` and
+  `TWELVE_DATA_API_KEY`.
+
+The API runs as a Vercel Function. Vercel supports WebSockets, but this app's
+current WebSocket server and polling loop are started by its local HTTP-server
+bootstrap, which is intentionally skipped on Vercel. REST endpoints work there;
+the live WebSocket updates and periodic alert evaluation do not. To enable
+realtime features, deploy them on a persistent WebSocket-capable host or adapt
+them to Vercel WebSocket Functions with shared state and a scheduled update
+mechanism. If using a separate WebSocket host, set `VITE_WS_URL` in the
+frontend build environment to its `wss://.../ws` endpoint.
+
+---
+
 ## Obtaining & Configuring Market Data API Credentials
 
 STOCKPULSE supports multiple data modes controlled by `MARKET_DATA_MODE` in `.env`:
