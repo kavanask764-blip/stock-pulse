@@ -248,7 +248,7 @@ export default function AboutPage() {
               </p>
               <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-ink/65">
                 <li>• Passwords are hashed with bcrypt; sessions use signed httpOnly cookies.</li>
-                <li>• Role middleware blocks cross-role dashboard access.</li>
+                <li>• Server-side route guards block cross-role dashboard access.</li>
                 <li>• Offers, orders, messages and bookings are filtered by participant ID on the server.</li>
                 <li>• Uploads are magic-byte checked and limited to JPEG, PNG or WebP under 5 MB.</li>
                 <li>• Environment secrets never reach the browser bundle.</li>

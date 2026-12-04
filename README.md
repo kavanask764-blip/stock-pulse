@@ -167,6 +167,8 @@ Project, the same routes apply there, so CropConnect remains under
 `/cropconnect` rather than taking over the hostname root. Configure
 `NEXT_PUBLIC_APP_URL` as `https://crops.example.com` in the Vercel environment
 if that custom host should be used in CropConnect metadata.
+CropConnect dashboard role checks run in Node.js layouts rather than Next.js
+Edge middleware, which Vercel Services does not support.
 
 The STOCKPULSE frontend uses relative `/api/*` URLs, which work through the
 public rewrite in production and the Vite proxy in local development. No
