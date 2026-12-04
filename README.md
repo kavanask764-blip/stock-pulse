@@ -263,3 +263,5 @@ STOCKPULSE supports multiple data modes controlled by `MARKET_DATA_MODE` in `.en
 - **`watchlists`**: `userId` (ObjectId ref `User`), `name`, `items: [{ symbol, exchange, companyName, addedAt }]`, timestamps.
 - **`alerts`**: `userId` (ObjectId ref `User`), `symbol`, `exchange`, `companyName`, `alertType`, `targetValue`, `baselinePrice`, `isActive`, `triggered`, `triggeredAt`, `triggeredPrice`, `acknowledged`, timestamps.
 - **`pricehistories`**: `symbol`, `exchange`, `range`, `dataMode`, `source`, `candles: [{ time, open, high, low, close, volume }]`, `fetchedAt`.
+#   s t o c k - p u l s e  
+ 
