@@ -66,14 +66,6 @@
       "source": "Yahoo Finance Historical Feed (Delayed)",
       "candles": [
         {
-          "time": 1788407100,
-          "open": 2353.6,
-          "high": 2353.6,
-          "low": 2316.1,
-          "close": 2320.1,
-          "volume": 1892786
-        },
-        {
           "time": 1788493500,
           "open": 2330,
           "high": 2363.9,
@@ -549,12 +541,20 @@
           "time": 1796269500,
           "open": 2549,
           "high": 2553.7,
-          "low": 2493.6,
-          "close": 2498,
-          "volume": 1291972
+          "low": 2486,
+          "close": 2500,
+          "volume": 2581082
+        },
+        {
+          "time": 1796355900,
+          "open": 2520,
+          "high": 2562.7,
+          "low": 2519.9,
+          "close": 2538.5,
+          "volume": 2670875
         }
       ],
-      "fetchedAt": "2026-12-03T06:23:33.476Z"
+      "fetchedAt": "2026-12-04T06:51:14.407Z"
     },
     "RELIANCE.NS__3M": {
       "symbol": "RELIANCE.NS",
@@ -563,14 +563,6 @@
       "dataMode": "DELAYED",
       "source": "Yahoo Finance Historical Feed (Delayed)",
       "candles": [
-        {
-          "time": 1788407100,
-          "open": 1313.1,
-          "high": 1316.8,
-          "low": 1302.5,
-          "close": 1302.5,
-          "volume": 9721454
-        },
         {
           "time": 1788493500,
           "open": 1304.1,
@@ -1047,12 +1039,20 @@
           "time": 1796269500,
           "open": 1358.1,
           "high": 1360.4,
-          "low": 1335.2,
-          "close": 1336.5,
-          "volume": 9385490
+          "low": 1330.5,
+          "close": 1335.7,
+          "volume": 25838580
+        },
+        {
+          "time": 1796355900,
+          "open": 1335.5,
+          "high": 1346.7,
+          "low": 1322.6,
+          "close": 1340.6,
+          "volume": 9686200
         }
       ],
-      "fetchedAt": "2026-12-03T06:36:06.084Z"
+      "fetchedAt": "2026-12-04T06:51:14.287Z"
     },
     "HDFCBANK.NS__3M": {
       "symbol": "HDFCBANK.NS",
@@ -1061,14 +1061,6 @@
       "dataMode": "DELAYED",
       "source": "Yahoo Finance Historical Feed (Delayed)",
       "candles": [
-        {
-          "time": 1788407100,
-          "open": 705,
-          "high": 712.6,
-          "low": 705,
-          "close": 706.65,
-          "volume": 27770641
-        },
         {
           "time": 1788493500,
           "open": 708.35,
@@ -1545,12 +1537,20 @@
           "time": 1796269500,
           "open": 862.8,
           "high": 871.75,
-          "low": 857.5,
-          "close": 858.95,
-          "volume": 10906820
+          "low": 855.9,
+          "close": 862,
+          "volume": 25079973
+        },
+        {
+          "time": 1796355900,
+          "open": 857.2,
+          "high": 871.8,
+          "low": 846,
+          "close": 864.5,
+          "volume": 21199731
         }
       ],
-      "fetchedAt": "2026-12-03T06:23:33.467Z"
+      "fetchedAt": "2026-12-04T06:51:14.696Z"
     },
     "ZOMATO.NS__1M": {
       "symbol": "ZOMATO.NS",
