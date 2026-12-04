@@ -1,0 +1,361 @@
+// CropConnect database schema.
+// Local development uses SQLite (zero setup). For production, set
+// provider = "postgresql" and DATABASE_URL to a Supabase/PostgreSQL URL,
+// then run `npx prisma migrate deploy`. All field types below are Postgres-compatible.
+//
+// Enums are intentionally stored as validated strings so the same schema works
+// on SQLite and PostgreSQL without conditional providers.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  phone        String
+  passwordHash String
+  role         String // FARMER | BUYER | TRANSPORT | STORAGE | ADMIN
+  avatarUrl    String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  farmerProfile    FarmerProfile?
+  buyerProfile     BuyerProfile?
+  transportProfile TransportProvider?
+  storageProfile   StorageProvider?
+
+  listings      CropListing[]      @relation("FarmerListings")
+  offersMade    PurchaseOffer[]    @relation("BuyerOffers")
+  offersRecv    PurchaseOffer[]    @relation("FarmerOffers")
+  counterOffers CounterOffer[]
+  ordersAsBuyer Order[]            @relation("BuyerOrders")
+  ordersAsFarmer Order[]           @relation("FarmerOrders")
+  messages      Message[]
+  notifications Notification[]
+  transportBookings TransportBooking[]
+  storageBookings   StorageBooking[]
+  locations     FarmerLocation[]
+  reviewsWritten  Review[] @relation("ReviewAuthor")
+  reviewsReceived Review[] @relation("ReviewTarget")
+}
+
+model FarmerProfile {
+  id           String  @id @default(cuid())
+  userId       String  @unique
+  village      String
+  district     String
+  state        String
+  farmLocation String
+  farmLat      Float?
+  farmLng      Float?
+  profilePhoto String?
+  bio          String?
+  user         User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model BuyerProfile {
+  id               String  @id @default(cuid())
+  userId           String  @unique
+  businessName     String
+  businessType     String
+  deliveryLocation String
+  deliveryLat      Float?
+  deliveryLng      Float?
+  gstNumber        String?
+  user             User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model TransportProvider {
+  id           String  @id @default(cuid())
+  userId       String  @unique
+  vehicleType  String
+  capacity     String
+  serviceArea  String
+  charges      Float // indicative ₹ per km
+  vehiclePhoto String?
+  available    Boolean @default(true)
+  description  String?
+  user         User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bookings     TransportBooking[]
+}
+
+model StorageProvider {
+  id                String  @id @default(cuid())
+  userId            String  @unique
+  facilityName      String
+  ownerName         String
+  contactNumber     String
+  location          String
+  district          String
+  state             String
+  lat               Float?
+  lng               Float?
+  capacityTonnes    Float
+  availableTonnes   Float
+  cropTypes         String // comma separated
+  temperatureRange  String
+  charges           Float // ₹ per tonne per month
+  facilityPhoto     String?
+  available         Boolean @default(true)
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bookings          StorageBooking[]
+}
+
+model CropCategory {
+  id          String        @id @default(cuid())
+  name        String        @unique
+  slug        String        @unique
+  imageUrl    String?
+  description String?
+  listings    CropListing[]
+}
+
+model CropListing {
+  id             String   @id @default(cuid())
+  farmerId       String
+  categoryId     String
+  cropName       String
+  imageUrl       String?
+  description    String?
+  quantity       Float
+  unit           String // kg | quintal | tonne
+  expectedPrice  Float // ₹ per kg
+  quality        String // A | B | C
+  harvestDate    DateTime
+  village        String
+  district       String
+  state          String
+  pickupLocation String
+  lat            Float?
+  lng            Float?
+  status         String   @default("ACTIVE") // ACTIVE | SOLD | PAUSED
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  farmer   User          @relation("FarmerListings", fields: [farmerId], references: [id], onDelete: Cascade)
+  category CropCategory  @relation(fields: [categoryId], references: [id])
+  offers   PurchaseOffer[]
+  orders   Order[]
+
+  @@index([categoryId])
+  @@index([district])
+  @@index([cropName])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model PurchaseOffer {
+  id               String   @id @default(cuid())
+  listingId        String
+  buyerId          String
+  farmerId         String
+  quantity         Float
+  offeredPrice     Float // ₹ per kg
+  deliveryLocation String
+  preferredDate    DateTime?
+  message          String?
+  contactPreference String? // CHAT | PHONE
+  status           String   @default("PENDING") // PENDING | COUNTERED | ACCEPTED | REJECTED | CANCELLED
+  latestActor      String   @default("BUYER") // BUYER | FARMER
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  listing  CropListing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  buyer    User         @relation("BuyerOffers", fields: [buyerId], references: [id], onDelete: Cascade)
+  farmer   User         @relation("FarmerOffers", fields: [farmerId], references: [id], onDelete: Cascade)
+  counters CounterOffer[]
+  order    Order?
+
+  @@index([listingId])
+  @@index([buyerId])
+  @@index([farmerId])
+  @@index([status])
+}
+
+model CounterOffer {
+  id        String   @id @default(cuid())
+  offerId   String
+  actorId   String
+  actorRole String // BUYER | FARMER
+  price     Float
+  quantity  Float
+  message   String?
+  createdAt DateTime @default(now())
+
+  offer PurchaseOffer @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  actor User         @relation(fields: [actorId], references: [id], onDelete: Cascade)
+
+  @@index([offerId])
+}
+
+model Order {
+  id               String   @id @default(cuid())
+  reference        String   @unique
+  offerId          String   @unique
+  listingId        String
+  farmerId         String
+  buyerId          String
+  quantity         Float
+  agreedPrice      Float // ₹ per kg
+  totalAmount      Float
+  deliveryLocation String
+  status           String   @default("ACCEPTED")
+  contactRevealedAt DateTime @default(now())
+  completedAt      DateTime?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  offer      PurchaseOffer  @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  listing    CropListing    @relation(fields: [listingId], references: [id])
+  farmer     User           @relation("FarmerOrders", fields: [farmerId], references: [id], onDelete: Cascade)
+  buyer      User           @relation("BuyerOrders", fields: [buyerId], references: [id], onDelete: Cascade)
+  messages   Message[]
+  location   FarmerLocation?
+  transport  TransportBooking[]
+  storage    StorageBooking[]
+  reviews    Review[]
+
+  @@index([farmerId])
+  @@index([buyerId])
+  @@index([status])
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  orderId   String
+  senderId  String
+  body      String
+  type      String   @default("TEXT") // TEXT | OFFER | SYSTEM
+  createdAt DateTime @default(now())
+  readAt    DateTime?
+
+  order  Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  sender User  @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, createdAt])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String // OFFER | ORDER | MESSAGE | TRANSPORT | STORAGE | SYSTEM
+  title     String
+  body      String
+  link      String?
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, read])
+  @@index([createdAt])
+}
+
+model FarmerLocation {
+  id           String   @id @default(cuid())
+  orderId      String   @unique
+  farmerId     String
+  latitude     Float
+  longitude    Float
+  accuracy     Float?
+  label        String?
+  active       Boolean  @default(false)
+  consentAt    DateTime @default(now())
+  lastUpdatedAt DateTime @default(now())
+  expiresAt    DateTime
+
+  order  Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  farmer User  @relation(fields: [farmerId], references: [id], onDelete: Cascade)
+}
+
+model TransportBooking {
+  id           String   @id @default(cuid())
+  farmerId     String
+  providerId   String
+  orderId      String?
+  pickup       String
+  dropoff      String
+  scheduledAt  DateTime
+  quantity     String
+  notes        String?
+  price        Float?
+  status       String   @default("PENDING") // PENDING | ACCEPTED | REJECTED | IN_TRANSIT | DELIVERED | CANCELLED
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  farmer   User              @relation(fields: [farmerId], references: [id], onDelete: Cascade)
+  provider TransportProvider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  order    Order?            @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@index([farmerId])
+  @@index([providerId])
+  @@index([status])
+}
+
+model StorageBooking {
+  id          String   @id @default(cuid())
+  farmerId    String
+  storageId   String
+  orderId     String?
+  cropName    String
+  quantityTonnes Float
+  fromDate    DateTime
+  toDate      DateTime
+  notes       String?
+  status      String   @default("PENDING") // PENDING | ACCEPTED | REJECTED | ACTIVE | COMPLETED | CANCELLED
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  farmer  User            @relation(fields: [farmerId], references: [id], onDelete: Cascade)
+  storage StorageProvider @relation(fields: [storageId], references: [id], onDelete: Cascade)
+  order   Order?          @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@index([farmerId])
+  @@index([storageId])
+  @@index([status])
+}
+
+model MarketPrice {
+  id         String   @id @default(cuid())
+  cropName   String
+  category   String
+  marketName String
+  district   String
+  state      String
+  minPrice   Float
+  maxPrice   Float
+  modalPrice Float
+  unit       String   @default("₹/quintal")
+  date       DateTime
+  source     String
+  isSample   Boolean  @default(true)
+  lat        Float?
+  lng        Float?
+
+  @@index([cropName, date])
+  @@index([marketName])
+  @@index([date])
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  authorId  String
+  targetId  String
+  orderId   String?
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
+
+  author User   @relation("ReviewAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+  target User   @relation("ReviewTarget", fields: [targetId], references: [id], onDelete: Cascade)
+  order  Order? @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@index([targetId])
+}

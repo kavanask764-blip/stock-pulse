@@ -1,0 +1,375 @@
+{
+    "generatedAt":  "2026-12-03T05:56:38Z",
+    "note":  "All images are stored locally in public/assets. Pexels images are free to use without attribution under the Pexels License; Wikimedia Commons images remain under the licences listed here. CC BY-SA adaptations (cropping and resizing) are shared under the same licence.",
+    "images":  [
+                   {
+                       "file":  "/assets/crops/apple.jpg",
+                       "alt":  "Fresh red apple with stem on a clean background.",
+                       "creator":  "Abhijit Tembhekar",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC BY 2.0",
+                       "licenseUrl":  "https://creativecommons.org/licenses/by/2.0/"
+                   },
+                   {
+                       "file":  "/assets/crops/banana.jpg",
+                       "alt":  "Bunch of ripe yellow bananas.",
+                       "creator":  "Billjones94",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Ripe_bananas_in_West_Bengal,_India.jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC BY-SA 4.0",
+                       "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0/"
+                   },
+                   {
+                       "file":  "/assets/crops/beans.jpg",
+                       "alt":  "Fresh green beans (French beans).",
+                       "creator":  "Undeka 11",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Macro_of_Fresh_Green_Beans_Buncis.jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC BY-SA 4.0",
+                       "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0/"
+                   },
+                   {
+                       "file":  "/assets/crops/black-gram.jpg",
+                       "alt":  "Dried black gram (urad) seeds.",
+                       "creator":  "Sanjay Acharya",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Black_gram.jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC BY-SA 3.0",
+                       "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0/"
+                   },
+                   {
+                       "file":  "/assets/crops/brinjal.jpg",
+                       "alt":  "Long purple brinjals (aubergines).",
+                       "creator":  "Forest and Kim Starr",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Starr-070730-7865-Solanum_melongena-long_skinny_purple_variety-Foodland_Pukalani-Maui_(24797109001).jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC BY 3.0 US",
+                       "licenseUrl":  "https://creativecommons.org/licenses/by/3.0/us/"
+                   },
+                   {
+                       "file":  "/assets/crops/cabbage.jpg",
+                       "alt":  "Head of fresh green cabbage.",
+                       "creator":  "Iwai-Dialax",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Cabbage_Vegetable.jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC BY 4.0",
+                       "licenseUrl":  "https://creativecommons.org/licenses/by/4.0/"
+                   },
+                   {
+                       "file":  "/assets/crops/capsicum.jpg",
+                       "alt":  "Green bell peppers (capsicum) at a market.",
+                       "creator":  "Wilfredo Rodríguez (Wilfredor)",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Green_bell_peppers_at_a_market_in_Maracaibo.jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC0 1.0",
+                       "licenseUrl":  "https://creativecommons.org/publicdomain/zero/1.0/"
+                   },
+                   {
+                       "file":  "/assets/crops/carrot.jpg",
+                       "alt":  "Fresh orange carrots.",
+                       "creator":  "Wilfredo Rodríguez (Wilfredor)",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Carrots_at_a_market_in_Maracaibo.jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC0 1.0",
+                       "licenseUrl":  "https://creativecommons.org/publicdomain/zero/1.0/"
+                   },
+                   {
+                       "file":  "/assets/crops/cauliflower.jpg",
+                       "alt":  "Head of white cauliflower.",
+                       "creator":  "Rjcastillo",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Brassica_oleracea_var._botrytis_(Coliflor).jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC BY-SA 4.0",
+                       "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0/"
+                   },
+                   {
+                       "file":  "/assets/crops/chickpeas.jpg",
+                       "alt":  "Dried chickpeas (chana).",
+                       "creator":  "Fumikas Sagisavas",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Chickpeas%F0%9F%AB%98.jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC0 1.0",
+                       "licenseUrl":  "https://creativecommons.org/publicdomain/zero/1.0/"
+                   },
+                   {
+                       "file":  "/assets/crops/cucumber.jpg",
+                       "alt":  "Fresh green cucumbers.",
+                       "creator":  "Harshal Hirve",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Cucumbers_(Unsplash).jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC0 1.0",
+                       "licenseUrl":  "https://creativecommons.org/publicdomain/zero/1.0/"
+                   },
+                   {
+                       "file":  "/assets/crops/grapes.jpg",
+                       "alt":  "Bunch of ripe black grapes on the vine.",
+                       "creator":  "Fir0002 / Flagstaffotos",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Close_up_grapes.jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "GFDL 1.2",
+                       "licenseUrl":  "https://www.gnu.org/licenses/old-licenses/fdl-1.2.html"
+                   },
+                   {
+                       "file":  "/assets/crops/green-chilli.jpg",
+                       "alt":  "Fresh green chillies.",
+                       "creator":  "Tahir mq",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Green_Chilli.jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC BY-SA 3.0",
+                       "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0/"
+                   },
+                   {
+                       "file":  "/assets/crops/green-gram.jpg",
+                       "alt":  "Dried green gram (moong) seeds.",
+                       "creator":  "Gausanchennai",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Green_gram_gs.jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC BY-SA 4.0",
+                       "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0/"
+                   },
+                   {
+                       "file":  "/assets/crops/jowar.jpg",
+                       "alt":  "Sorghum (jowar) grain head against a blue sky.",
+                       "creator":  "MGB CEE",
+                       "source":  "https://commons.wikimedia.org/wiki/File:%E0%A4%A6%E0%A4%97%E0%A4%A1%E0%A5%80_%E0%A4%9C%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%80_Dagadi_Jowar_(Sorghum_bicolor).jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC BY-SA 4.0",
+                       "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0/"
+                   },
+                   {
+                       "file":  "/assets/crops/ladys-finger.jpg",
+                       "alt":  "Sliced green okra (lady\u0027s finger).",
+                       "creator":  "Aravind Sivaraj",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Okra_sliced.JPG",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC BY-SA 3.0",
+                       "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0/"
+                   },
+                   {
+                       "file":  "/assets/crops/maize.jpg",
+                       "alt":  "Green maize field in summer.",
+                       "creator":  "High Contrast",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Maize_field_in_Bavaria_in_Summer_2013.JPG",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC BY 3.0 DE",
+                       "licenseUrl":  "https://creativecommons.org/licenses/by/3.0/de/"
+                   },
+                   {
+                       "file":  "/assets/crops/mango.jpg",
+                       "alt":  "Ripe mango with a cross-section showing the flesh.",
+                       "creator":  "Fir0002 / Flagstaffotos",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Mango_and_cross_section_edit.jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "GFDL 1.2",
+                       "licenseUrl":  "https://www.gnu.org/licenses/old-licenses/fdl-1.2.html"
+                   },
+                   {
+                       "file":  "/assets/crops/onion.jpg",
+                       "alt":  "Pile of red onions.",
+                       "creator":  "Jubair Bin Iqbal",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Indian_Onion.jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC BY-SA 4.0",
+                       "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0/"
+                   },
+                   {
+                       "file":  "/assets/crops/orange.jpg",
+                       "alt":  "Mandarin oranges with leaves.",
+                       "creator":  "Joe Ravi",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Mandarin_Oranges_(Citrus_Reticulata).jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC BY-SA 3.0",
+                       "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0/"
+                   },
+                   {
+                       "file":  "/assets/crops/papaya.jpg",
+                       "alt":  "Ripe papaya cut lengthwise.",
+                       "creator":  "Ivar Leidus",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Papaya_-_longitudinal_section.jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC BY-SA 4.0",
+                       "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0/"
+                   },
+                   {
+                       "file":  "/assets/crops/pomegranate.jpg",
+                       "alt":  "Cracked pomegranate showing red arils.",
+                       "creator":  "Fir0002 / Flagstaffotos",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Pomegranate02_edit.jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "GFDL 1.2",
+                       "licenseUrl":  "https://www.gnu.org/licenses/old-licenses/fdl-1.2.html"
+                   },
+                   {
+                       "file":  "/assets/crops/potato.jpg",
+                       "alt":  "Fresh potatoes.",
+                       "creator":  "DenesFeri",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Solanales_-_Solanum_tuberosum_-_3.jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC BY-SA 4.0",
+                       "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0/"
+                   },
+                   {
+                       "file":  "/assets/crops/pumpkin.jpg",
+                       "alt":  "Ripe orange pumpkin in a field.",
+                       "creator":  "Mozzihh",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Pumpkin_2108-1292.jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC BY-SA 4.0",
+                       "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0/"
+                   },
+                   {
+                       "file":  "/assets/crops/ragi.jpg",
+                       "alt":  "Finger millet (ragi) grains.",
+                       "creator":  "Gaurav Dhwaj Khadka",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Finger_millet.jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC BY 4.0",
+                       "licenseUrl":  "https://creativecommons.org/licenses/by/4.0/"
+                   },
+                   {
+                       "file":  "/assets/crops/rice.jpg",
+                       "alt":  "Long-grain white rice grains.",
+                       "creator":  "Gaurav Dhwaj Khadka",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Long_grain_rice.jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC BY-SA 4.0",
+                       "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0/"
+                   },
+                   {
+                       "file":  "/assets/crops/spinach.jpg",
+                       "alt":  "Fresh spinach leaves.",
+                       "creator":  "Kayser Ahmad",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_bd-2.jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC BY-SA 4.0",
+                       "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0/"
+                   },
+                   {
+                       "file":  "/assets/crops/tomato.jpg",
+                       "alt":  "Ripe red tomato with a cross-section.",
+                       "creator":  "Fir0002 / Flagstaffotos",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Bright_red_tomato_and_cross_section02.jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "GFDL 1.2",
+                       "licenseUrl":  "https://www.gnu.org/licenses/old-licenses/fdl-1.2.html"
+                   },
+                   {
+                       "file":  "/assets/crops/toor-dal.jpg",
+                       "alt":  "Dried split pigeon peas (toor dal).",
+                       "creator":  "Ajay Suresh",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Pigeon_Pea_(Toor_Dal)_(49683602388).jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC BY 2.0",
+                       "licenseUrl":  "https://creativecommons.org/licenses/by/2.0/"
+                   },
+                   {
+                       "file":  "/assets/crops/watermelon.jpg",
+                       "alt":  "Watermelons growing in a field.",
+                       "creator":  "Shams948",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Watermelon_Bahar1.jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC BY-SA 4.0",
+                       "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0/"
+                   },
+                   {
+                       "file":  "/assets/crops/wheat.jpg",
+                       "alt":  "Close-up of ripe wheat ears.",
+                       "creator":  "Bluemoose",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Wheat_close-up.JPG",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC BY-SA 3.0",
+                       "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0/"
+                   },
+                   {
+                       "file":  "/assets/hero/hero-farmer.jpg",
+                       "alt":  "Farmer harvesting rice by hand in a golden paddy field in Raichur, Karnataka.",
+                       "creator":  "Nanditha Gogate, WELL Labs",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Farmer_manually_harvesting_rice_in_Raichur,_Karnataka.jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC BY-SA 4.0",
+                       "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0/"
+                   },
+                   {
+                       "file":  "/assets/people/story-1.jpg",
+                       "alt":  "Elderly Indian farmer smiling while holding harvested crops.",
+                       "creator":  "Anil Sharma",
+                       "source":  "https://www.pexels.com/photo/32277759/",
+                       "provider":  "Pexels",
+                       "license":  "Pexels License",
+                       "licenseUrl":  "https://www.pexels.com/license/"
+                   },
+                   {
+                       "file":  "/assets/people/story-2.jpg",
+                       "alt":  "Woman farmer standing in a field in Nagpur, India, holding harvested crops.",
+                       "creator":  "EqualStock IN",
+                       "source":  "https://www.pexels.com/photo/20238486/",
+                       "provider":  "Pexels",
+                       "license":  "Pexels License",
+                       "licenseUrl":  "https://www.pexels.com/license/"
+                   },
+                   {
+                       "file":  "/assets/people/story-3.jpg",
+                       "alt":  "Indian farmer holding young crops in a green field, Raipur.",
+                       "creator":  "Rohan Dewangan",
+                       "source":  "https://www.pexels.com/photo/9268303/",
+                       "provider":  "Pexels",
+                       "license":  "Pexels License",
+                       "licenseUrl":  "https://www.pexels.com/license/"
+                   },
+                   {
+                       "file":  "/assets/transport/truck-1.jpg",
+                       "alt":  "Colourful Tata truck on a highway near Deeg, Uttar Pradesh.",
+                       "creator":  "Shantum Singh",
+                       "source":  "https://www.pexels.com/photo/29057947/",
+                       "provider":  "Pexels",
+                       "license":  "Pexels License",
+                       "licenseUrl":  "https://www.pexels.com/license/"
+                   },
+                   {
+                       "file":  "/assets/transport/truck-2.jpg",
+                       "alt":  "Ashok Leyland truck carrying goods on an Indian highway.",
+                       "creator":  "Amitr Meena (Ammy)",
+                       "source":  "https://www.pexels.com/photo/20922619/",
+                       "provider":  "Pexels",
+                       "license":  "Pexels License",
+                       "licenseUrl":  "https://www.pexels.com/license/"
+                   },
+                   {
+                       "file":  "/assets/transport/truck-3.jpg",
+                       "alt":  "Decorated Indian lorry on a rural road.",
+                       "creator":  "Lian Chang",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Psychedelic_Indian_lorry.jpg",
+                       "provider":  "Wikimedia Commons",
+                       "license":  "CC BY 2.0",
+                       "licenseUrl":  "https://creativecommons.org/licenses/by/2.0/"
+                   },
+                   {
+                       "file":  "/assets/storage/storage-1.jpg",
+                       "alt":  "Worker in a cold storage facility with shelves of produce.",
+                       "creator":  "Anna Shvets",
+                       "source":  "https://www.pexels.com/photo/5953713/",
+                       "provider":  "Pexels",
+                       "license":  "Pexels License",
+                       "licenseUrl":  "https://www.pexels.com/license/"
+                   },
+                   {
+                       "file":  "/assets/storage/storage-2.jpg",
+                       "alt":  "Warehouse worker moving stacked goods with a pallet jack.",
+                       "creator":  "Tiger Lily",
+                       "source":  "https://www.pexels.com/photo/4487382/",
+                       "provider":  "Pexels",
+                       "license":  "Pexels License",
+                       "licenseUrl":  "https://www.pexels.com/license/"
+                   },
+                   {
+                       "file":  "/assets/storage/storage-3.jpg",
+                       "alt":  "Bulk grain sacks stacked in a warehouse.",
+                       "creator":  "OSU Special Collections and Archives",
+                       "source":  "https://commons.wikimedia.org/wiki/File:Wheat_sacks_in_a_Portland,_Oregon_warehouse_(3718620966).jpg",
+                       "provider":  "Wikimedia Commons (Flickr Commons)",
+                       "license":  "No known copyright restrictions",
+                       "licenseUrl":  "https://www.flickr.com/commons/usage/"
+                   }
+               ]
+}

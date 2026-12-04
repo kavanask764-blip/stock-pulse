@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --forest: #174d2b;
+  --leaf: #238b45;
+  --mist: #e8f5e9;
+  --harvest: #f4c542;
+  --canvas: #f8faf7;
+  --ink: #263238;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-canvas font-sans text-ink antialiased;
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(35, 139, 69, 0.18);
+  color: #174d2b;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display text-forest;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #238b45;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply rounded-2xl border border-forest/10 bg-white shadow-card;
+  }
+
+  .card-hover {
+    @apply transition duration-300 hover:-translate-y-1 hover:shadow-lift;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.2em] text-leaf;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-forest/65;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-forest/15 bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm outline-none transition placeholder:text-ink/35 focus:border-leaf focus:ring-4 focus:ring-leaf/10 disabled:cursor-not-allowed disabled:bg-mist/50;
+  }
+
+  .select {
+    @apply input appearance-none bg-no-repeat pr-10;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23174D2B' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.9rem center;
+    background-size: 1rem 1rem;
+  }
+
+  .textarea {
+    @apply input min-h-[110px] resize-y leading-relaxed;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-forest/10 bg-mist/70 px-3 py-1 text-xs font-medium text-forest;
+  }
+
+  .chip-harvest {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-harvest/50 bg-harvest/20 px-3 py-1 text-xs font-semibold text-[#6b5000];
+  }
+
+  .link-underline {
+    @apply font-semibold text-leaf underline decoration-leaf/30 decoration-2 underline-offset-4 transition hover:decoration-leaf;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-forest/10;
+  }
+
+  .surface-grid {
+    background-image: radial-gradient(rgba(23, 77, 43, 0.09) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .section {
+    @apply py-16 sm:py-20;
+  }
+
+  .divider {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-forest/15 to-transparent;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .mask-fade-r {
+    mask-image: linear-gradient(to right, black 85%, transparent 100%);
+  }
+}
+
+/* Leaflet */
+.leaflet-container {
+  z-index: 0;
+  font: inherit;
+  border-radius: 1rem;
+  background: #e8f5e9;
+}
+
+.leaflet-control-attribution {
+  font-size: 10px !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Printing (order summary) */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  .card {
+    box-shadow: none;
+  }
+}
+
+/* Recharts */
+.recharts-default-tooltip {
+  border-radius: 12px !important;
+  border: 1px solid rgba(23, 77, 43, 0.12) !important;
+  box-shadow: 0 10px 30px -12px rgba(23, 77, 43, 0.35) !important;
+  font-size: 12px !important;
+}
+
+.recharts-cartesian-axis-tick text {
+  fill: rgba(38, 50, 56, 0.6);
+  font-size: 11px;
+}

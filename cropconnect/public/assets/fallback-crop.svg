@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="CropConnect placeholder image">
+  <rect width="800" height="600" fill="#174D2B"/>
+  <g fill="none" stroke="#E8F5E9" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="400" cy="290" r="118" stroke-width="2.5" opacity="0.35"/>
+    <path d="M400 372V212" stroke-width="6"/>
+    <path d="M400 268c-34-4-62-26-70-56 32-2 62 20 70 56z" stroke-width="5" fill="#174D2B"/>
+    <path d="M400 268c34-4 62-26 70-56-32-2-62 20-70 56z" stroke-width="5" fill="#174D2B"/>
+    <path d="M400 320c-30-3-55-22-63-48 28-2 55 17 63 48z" stroke-width="5" fill="#174D2B"/>
+    <path d="M400 320c30-3 55-22 63-48-28-2-55 17-63 48z" stroke-width="5" fill="#174D2B"/>
+    <path d="M400 212c-8-20-4-38 8-48 8 16 6 34-8 48z" stroke-width="5" fill="#174D2B"/>
+  </g>
+  <text x="400" y="488" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="600" letter-spacing="1.5" fill="#E8F5E9">CropConnect</text>
+  <text x="400" y="524" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="4" fill="#E8F5E9" opacity="0.6">FRESH FROM THE FARM</text>
+</svg>
